@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection - YOLO Multi-Scale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">YOLO <span style="font-weight: 300;">Plus</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="detection.html" class="active">Detection</a>
+                <a href="analysis.html">Analysis</a>
+                <a href="technology.html">Technology</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero" style="padding: 2rem 0;">
+            <h1>Live Detection</h1>
+            <p>Upload an image to see the improved localization in action.</p>
+        </div>
+
+        <div class="upload-area" id="drop-zone">
+            <p>Drag & Drop your image here or <strong>Click to Browse</strong></p>
+            <input type="file" id="file-input" accept="image/*" style="display: none;">
+        </div>
+
+        <div style="text-align: center;">
+            <button id="process-btn" class="btn" style="display: none;">Process Image</button>
+            <div id="loading" style="display: none;">
+                <span class="spinner"></span> Processing...
+            </div>
+        </div>
+
+        <div id="results-section" style="display: none; text-align: center;">
+            <div class="preview-container">
+                <img id="preview-img" src="" alt="Preview">
+                <canvas id="detection-canvas"></canvas>
+            </div>
+
+            <div class="metrics-panel">
+                <h3>Detection Metrics</h3>
+                <div id="metrics-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Advanced Agentic Coding Project &copy; 2026</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

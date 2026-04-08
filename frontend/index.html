@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLO Multi-Scale IoU Optimization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">YOLO <span style="font-weight: 300;">Plus</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="detection.html">Detection</a>
+                <a href="analysis.html">Analysis</a>
+                <a href="technology.html">Technology</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Next-Gen Object Localization</h1>
+            <p>Improving detection accuracy for small and dense objects using Multi-Scale Feature Pyramids and CIoU optimization.</p>
+            <a href="detection.html" class="btn">Launch Detection System</a>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h3>Multi-Scale Features</h3>
+                <p>Incorporating a Feature Pyramid Network (FPN) to better align features across different scales, ensuring small objects aren't lost.</p>
+            </div>
+            <div class="card">
+                <h3>CIoU Optimization</h3>
+                <p>Replacing standard MSE loss with Complete IoU (CIoU) to account for overlap, center distance, and aspect ratio for superior convergence.</p>
+            </div>
+            <div class="card">
+                <h3>Real-Time Performance</h3>
+                <p>Optimized PyTorch backend serving predictions via FastAPI, designed to maintain high FPS while improving accuracy.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Advanced Agentic Coding Project &copy; 2026</p>
+    </footer>
+</body>
+</html>

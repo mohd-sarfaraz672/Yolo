@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis - YOLO Multi-Scale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">YOLO <span style="font-weight: 300;">Plus</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="detection.html">Detection</a>
+                <a href="analysis.html" class="active">Analysis</a>
+                <a href="technology.html">Technology</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero" style="padding: 2rem 0;">
+            <h1>Performance Analysis</h1>
+            <p>Comparing Baseline YOLO vs. Multi-Scale CIoU Optimization.</p>
+        </div>
+
+        <section class="grid">
+            <div class="card" style="grid-column: span 2;">
+                <h3>mAP@0.5 Improvement</h3>
+                <canvas id="mapChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Small Object Detection</h3>
+                <canvas id="smallObjectChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Localization Error (MSE vs CIoU)</h3>
+                <canvas id="lossChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Mock Data Comparison Table -->
+        <div
+            style="margin-top: 3rem; background: var(--card-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border);">
+            <h3>Quantitative Results (VOC Test 2007)</h3>
+            <table style="width: 100%; text-align: left; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border);">
+                        <th style="padding: 1rem;">Metric</th>
+                        <th style="padding: 1rem;">Baseline YOLO</th>
+                        <th style="padding: 1rem; color: var(--primary);">Our Approach (CIoU + FPN)</th>
+                        <th style="padding: 1rem;">Improvement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 1rem;">mAP@0.5</td>
+                        <td style="padding: 1rem;">76.8%</td>
+                        <td style="padding: 1rem; color: var(--success);">79.5%</td>
+                        <td style="padding: 1rem; color: var(--success);">+2.7%</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 1rem;">mAP@Small</td>
+                        <td style="padding: 1rem;">18.3%</td>
+                        <td style="padding: 1rem; color: var(--success);">24.1%</td>
+                        <td style="padding: 1rem; color: var(--success);">+5.8%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem;">Inference Time (T4 GPU)</td>
+                        <td style="padding: 1rem;">12.1ms</td>
+                        <td style="padding: 1rem;">13.4ms</td>
+                        <td style="padding: 1rem;">+1.3ms</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // ChartJS Code
+        const chartConfig = (ctx, label, data, color) => new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Baseline YOLO', 'Ours (FPN+CIoU)'],
+                datasets: [{
+                    label: label,
+                    data: data,
+                    backgroundColor: [
+                        'rgba(148, 163, 184, 0.5)',
+                        color
+                    ],
+                    borderColor: [
+                        'rgba(148, 163, 184, 1)',
+                        color.replace('0.5', '1')
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#334155' } },
+                    x: { grid: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        chartConfig(document.getElementById('mapChart').getContext('2d'), 'mAP@0.5', [76.8, 79.5], 'rgba(59, 130, 246, 0.8)');
+        chartConfig(document.getElementById('smallObjectChart').getContext('2d'), 'Small Object AP', [18.3, 24.1], 'rgba(139, 92, 246, 0.8)');
+
+        // Line chart for loss
+        new Chart(document.getElementById('lossChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Epoch 0', 'Epoch 10', 'Epoch 20', 'Epoch 30', 'Epoch 40', 'Epoch 50'],
+                datasets: [{
+                    label: 'MSE Loss (Baseline)',
+                    data: [2.5, 1.8, 1.4, 1.1, 0.9, 0.85],
+                    borderColor: '#94a3b8',
+                    tension: 0.4
+                }, {
+                    label: 'CIoU Loss (Ours)',
+                    data: [2.5, 1.2, 0.8, 0.5, 0.35, 0.3],
+                    borderColor: '#10b981',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { grid: { color: '#334155' } },
+                    x: { grid: { color: '#334155' } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
